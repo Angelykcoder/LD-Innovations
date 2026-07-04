@@ -1,0 +1,190 @@
+/* ===========================================
+   Clínica Dental Morales - Styles
+   =========================================== */
+
+/* ── CSS Variables ────────────────────────────────────────────── */
+:root {
+  --background: #f5f0e8;
+  --foreground: #1c2b1a;
+  --card: #faf7f2;
+  --card-foreground: #1c2b1a;
+  --primary: #2d5016;
+  --primary-foreground: #f5f0e8;
+  --secondary: #e8dfd0;
+  --secondary-foreground: #1c2b1a;
+  --muted: #ede6d8;
+  --muted-foreground: #7a6e5f;
+  --accent: #c45e2a;
+  --accent-foreground: #faf7f2;
+  --destructive: #b83c2a;
+  --destructive-foreground: #ffffff;
+  --border: rgba(28, 43, 26, 0.12);
+  --input-bg: #ede6d8;
+  --ring: #2d5016;
+  --radius: 0.5rem;
+}
+
+/* ── Base Styles ──────────────────────────────────────────────── */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: 'DM Sans', sans-serif;
+  min-height: 100vh;
+}
+
+/* Input & Textarea */
+input, textarea, button, select {
+  font-family: inherit;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 3px;
+}
+
+/* ── Typography ───────────────────────────────────────────────── */
+.font-serif {
+  font-family: 'Playfair Display', serif;
+}
+
+.font-sans {
+  font-family: 'DM Sans', sans-serif;
+}
+
+.font-mono {
+  font-family: 'DM Mono', monospace;
+}
+
+/* ── Components ───────────────────────────────────────────────── */
+
+/* Card */
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+/* Input */
+.input {
+  width: 100%;
+  padding: 0.6rem 0.75rem;
+  background: var(--input-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-size: 0.875rem;
+  color: var(--foreground);
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(45, 80, 22, 0.15);
+}
+
+/* Buttons */
+.btn-primary {
+  background: var(--primary);
+  color: var(--primary-foreground);
+  border: none;
+  border-radius: var(--radius);
+  padding: 0.65rem 1.25rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: opacity 0.15s, transform 0.05s;
+}
+
+.btn-primary:hover {
+  opacity: 0.9;
+}
+
+.btn-primary:active {
+  transform: scale(0.98);
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--foreground);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.65rem 1.25rem;
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.btn-secondary:hover {
+  background: var(--secondary);
+}
+
+/* ── Utilities ────────────────────────────────────────────────── */
+.text-muted {
+  color: var(--muted-foreground);
+}
+
+.text-primary {
+  color: var(--primary);
+}
+
+.text-accent {
+  color: var(--accent);
+}
+
+.text-destructive {
+  color: var(--destructive);
+}
+
+.bg-primary-light {
+  background: rgba(45, 80, 22, 0.06);
+}
+
+.bg-accent-light {
+  background: rgba(196, 94, 42, 0.12);
+}
+
+.flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.gap-1 { display: flex; gap: 0.5rem; }
+.gap-1-5 { display: flex; gap: 1.5rem; }
+.gap-0-75 { display: flex; gap: 0.75rem; }
+
+/* ── Responsive ───────────────────────────────────────────────── */
+@media (max-width: 780px) {
+  .responsive-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* ── Animations ───────────────────────────────────────────────── */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.3s ease-out;
+}
